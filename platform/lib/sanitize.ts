@@ -16,7 +16,7 @@ const SIZE = /^(x-small|small|medium|large|x-large|xx-large|\d+(\.\d+)?(px|em|re
 
 const options: sanitizeHtml.IOptions = {
   allowedTags: [
-    "p", "br", "div", "span",
+    "p", "br", "hr", "div", "span",
     "b", "strong", "i", "em", "u", "s", "sub", "sup",
     "h1", "h2", "h3", "h4",
     "ul", "ol", "li", "blockquote", "a",
