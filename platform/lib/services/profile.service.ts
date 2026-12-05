@@ -1,16 +1,17 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { z } from "zod";
 import type { Database } from "@/lib/database.types";
-import type { Profile, Reflection, Bookmark } from "@/lib/types";
+import type { Profile, Reflection, Bookmark, SavedReflection } from "@/lib/types";
 import type { updateProfileSchema, onboardingSchema } from "@/lib/validation";
 import { Errors } from "@/lib/errors";
+import { listSavedReflections } from "@/lib/services/bookmark.service";
 
 type DB = SupabaseClient<Database>;
 
 const PROFILE_COLS =
   "id, display_name, gender, country, bio, role, suspended, banned, created_at";
 const REFLECTION_COLS =
-  "id, user_id, surah_number, ayah_number, body, privacy, is_published, published_body, tags, created_at, updated_at";
+  "id, user_id, surah_number, ayah_number, title, body, privacy, is_published, published_body, tags, created_at, updated_at";
 
 export async function getProfile(db: DB, userId: string): Promise<Profile> {
   const { data, error } = await db
@@ -46,11 +47,14 @@ export async function updateProfile(
 export interface Dashboard {
   private_reflections: Reflection[];
   public_reflections: Reflection[];
+  /** Saved ayahs. */
   bookmarks: Bookmark[];
+  /** Saved (bookmarked) published reflections. */
+  saved_reflections: SavedReflection[];
 }
 
 export async function getDashboard(db: DB, userId: string): Promise<Dashboard> {
-  const [reflectionsRes, bookmarksRes] = await Promise.all([
+  const [reflectionsRes, bookmarksRes, savedReflections] = await Promise.all([
     db
       .from("reflections")
       .select(REFLECTION_COLS)
@@ -61,6 +65,7 @@ export async function getDashboard(db: DB, userId: string): Promise<Dashboard> {
       .select("id, user_id, surah_number, ayah_number, created_at")
       .eq("user_id", userId)
       .order("created_at", { ascending: false }),
+    listSavedReflections(db, userId),
   ]);
 
   if (reflectionsRes.error) throw Errors.internal("Failed to load reflections");
@@ -71,6 +76,7 @@ export async function getDashboard(db: DB, userId: string): Promise<Dashboard> {
     private_reflections: reflections.filter((r) => !r.is_published),
     public_reflections: reflections.filter((r) => r.is_published),
     bookmarks: (bookmarksRes.data ?? []) as Bookmark[],
+    saved_reflections: savedReflections,
   };
 }
 

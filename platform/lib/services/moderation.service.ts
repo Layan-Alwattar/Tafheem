@@ -26,7 +26,7 @@ export async function getQueue(db: DB, status: "pending" | "reviewed") {
     .select(
       `id, reported_reflection_id, reported_user_id, reason, other_text, status, created_at,
        reflection:reported_reflection_id (
-         id, surah_number, ayah_number, body, published_body, is_published, user_id
+         id, surah_number, ayah_number, title, body, published_body, is_published, user_id
        ),
        reported_user:reported_user_id ( id, display_name )`
     )

@@ -39,6 +39,7 @@ export interface Reflection {
   user_id: string;
   surah_number: number;
   ayah_number: number;
+  title: string | null;
   body: string;
   privacy: Privacy;
   is_published: boolean;
@@ -54,10 +55,18 @@ export interface PublicReflection {
   display_name: string;
   surah_number: number;
   ayah_number: number;
+  title: string | null;
   published_body: string;
   tags: string[] | null;
   created_at: string;
   is_new: boolean;
+}
+
+/** A published reflection the user saved, with when they saved it. */
+export interface SavedReflection {
+  bookmark_id: string;
+  saved_at: string;
+  reflection: Omit<PublicReflection, "is_new">;
 }
 
 export interface Bookmark {

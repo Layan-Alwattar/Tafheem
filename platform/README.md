@@ -99,7 +99,11 @@ or `admin` in Supabase, then use `mod.html`.
 
 **Reflections** `POST /reflections · GET /reflections/mine · GET|PATCH|DELETE /reflections/:id · POST /reflections/:id/publish · GET /reflections/public · GET /reflections/public/verse/:s/:a`
 
-**Bookmarks** `POST|GET /bookmarks · DELETE /bookmarks/:s/:a`
+**Bookmarks** (ayahs) `POST|GET /bookmarks · DELETE /bookmarks/:s/:a`
+
+**Saved reflections** (published only) `POST|DELETE /reflections/:id/bookmark · GET /reflections/saved` — also returned as `saved_reflections` in `GET /dashboard`
+
+Reflections have an optional `title` (max 200 chars), locked once published like the body.
 
 **Profile** `GET|PATCH /profile/me · GET /dashboard · POST /onboarding/survey`
 

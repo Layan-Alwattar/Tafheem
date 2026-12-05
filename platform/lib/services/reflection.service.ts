@@ -13,7 +13,7 @@ import { sanitizeReflectionHtml, htmlToText } from "@/lib/sanitize";
 type DB = SupabaseClient<Database>;
 
 const REFLECTION_COLS =
-  "id, user_id, surah_number, ayah_number, body, privacy, is_published, published_body, tags, created_at, updated_at";
+  "id, user_id, surah_number, ayah_number, title, body, privacy, is_published, published_body, tags, created_at, updated_at";
 
 const NEW_WINDOW_MS = 48 * 60 * 60 * 1000;
 
@@ -31,6 +31,7 @@ export async function createReflection(
       user_id: userId,
       surah_number: input.surah_number,
       ayah_number: input.ayah_number,
+      title: input.title || null,
       body,
       tags: input.tags ?? null,
       privacy: "private",
@@ -108,6 +109,7 @@ export async function updateReflection(
     if (!htmlToText(body)) throw Errors.badRequest("Reflection body is required");
     patch.body = body;
   }
+  if (input.title !== undefined) patch.title = input.title || null;
   if (input.tags !== undefined) patch.tags = input.tags;
 
   const { data, error } = await db
@@ -151,7 +153,10 @@ export async function publishReflection(
   }
 
   // Audit against the plain-text version so HTML tags can't split keywords.
-  const audit = await runAudit(htmlToText(existing.body));
+  // The title is public too, so it's checked with the body.
+  const audit = await runAudit(
+    [existing.title ?? "", htmlToText(existing.body)].join(" ").trim()
+  );
   if (audit.flagged) {
     throw Errors.badRequest(
       "Your reflection contains flagged content. Please revise and try again."
@@ -186,7 +191,7 @@ export async function listPublic(
   let q = db
     .from("reflections")
     .select(
-      "id, user_id, surah_number, ayah_number, published_body, tags, created_at, profiles!inner(display_name)"
+      "id, user_id, surah_number, ayah_number, title, published_body, tags, created_at, profiles!inner(display_name)"
     )
     .eq("is_published", true);
 
@@ -204,6 +209,7 @@ export async function listPublic(
     display_name: r.profiles?.display_name ?? "Anonymous",
     surah_number: r.surah_number,
     ayah_number: r.ayah_number,
+    title: r.title ?? null,
     published_body: r.published_body ?? "",
     tags: r.tags ?? null,
     created_at: r.created_at,

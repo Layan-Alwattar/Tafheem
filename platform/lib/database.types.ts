@@ -274,6 +274,42 @@ export type Database = {
         }
         Relationships: []
       }
+      reflection_bookmarks: {
+        Row: {
+          created_at: string
+          id: string
+          reflection_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          reflection_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          reflection_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reflection_bookmarks_reflection_id_fkey"
+            columns: ["reflection_id"]
+            isOneToOne: false
+            referencedRelation: "reflections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reflection_bookmarks_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reflections: {
         Row: {
           ayah_number: number
@@ -285,6 +321,7 @@ export type Database = {
           published_body: string | null
           surah_number: number
           tags: string[] | null
+          title: string | null
           updated_at: string
           user_id: string
         }
@@ -298,6 +335,7 @@ export type Database = {
           published_body?: string | null
           surah_number: number
           tags?: string[] | null
+          title?: string | null
           updated_at?: string
           user_id: string
         }
@@ -311,6 +349,7 @@ export type Database = {
           published_body?: string | null
           surah_number?: number
           tags?: string[] | null
+          title?: string | null
           updated_at?: string
           user_id?: string
         }
