@@ -5,12 +5,13 @@ import { usePathname } from "next/navigation";
 import Icon from "@/components/Icon";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ProfileMenu from "@/components/ProfileMenu";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 import { USER } from "@/data/content";
 import { useI18n } from "@/i18n/I18nProvider";
 
 const NAV_ITEMS = [
   { key: "dashboard", href: "/", icon: null },
-  { key: "quranReader", href: "/quran", icon: "menu_book" },
+  { key: "quranReader", href: "/quran-reader", icon: "menu_book" },
   { key: "community", href: "/community", icon: "group" },
 ] as const;
 
@@ -33,7 +34,7 @@ export default function Header() {
               dir="ltr"
               className={`flex items-baseline gap-2 ${locale === "ar" ? "flex-row-reverse" : ""}`}
             >
-              <span className="font-headline-sm text-brand-maroon tracking-tight font-bold group-hover:text-brand-maroon-dark transition-colors text-xl">
+              <span className="font-headline-sm text-brand-heading tracking-tight font-bold group-hover:text-brand-heading-hover transition-colors text-xl">
                 Tafheem
               </span>
               <span className="font-arabic-display text-brand-gold font-semibold leading-none text-xl">
@@ -66,7 +67,7 @@ export default function Header() {
                 <Link
                   key={item.key}
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-brand-maroon hover:bg-brand-gold/15 font-medium transition-colors text-[12px]"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-brand-heading hover:bg-brand-gold/15 font-medium transition-colors text-[12px]"
                 >
                   {item.icon && (
                     <Icon
@@ -87,7 +88,7 @@ export default function Header() {
             type="button"
             aria-label={t.header.notifications}
             title={t.header.notifications}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-brand-maroon hover:bg-brand-gold/15 border border-transparent hover:border-brand-gold/40 transition-all cursor-pointer relative"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-brand-heading hover:bg-brand-gold/15 border border-transparent hover:border-brand-gold/40 transition-all cursor-pointer relative"
           >
             <Icon name="notifications" className="text-[20px]" />
             {hasUnread && (
@@ -95,6 +96,7 @@ export default function Header() {
             )}
           </button>
           <ProfileMenu />
+          <ThemeSwitcher />
           <LanguageSwitcher />
         </div>
       </div>

@@ -14,7 +14,7 @@ export default function SavedVerseCard({ verse }: { verse: SavedVerse }) {
     <article className="p-5 rounded-lg bg-brand-cream border border-brand-gold/50 shadow-gold-sm hover:border-brand-gold hover:shadow-[0_4px_16px_rgba(219,188,71,0.12)] transition-all space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
-          <span className="inline-block px-2 py-0.5 rounded bg-brand-gold/20 border border-brand-gold text-brand-maroon text-[11px] font-bold">
+          <span className="inline-block px-2 py-0.5 rounded bg-brand-gold/20 border border-brand-gold text-brand-heading text-[11px] font-bold">
             {t.savedVerse.badge}
           </span>
           <span className="font-headline-sm text-sm text-brand-gold-dark font-bold">
@@ -29,7 +29,7 @@ export default function SavedVerseCard({ verse }: { verse: SavedVerse }) {
             type="button"
             title={t.savedVerse.title}
             aria-label={t.savedVerse.remove}
-            className="text-brand-maroon hover:text-brand-gold-dark transition-colors p-1"
+            className="text-brand-heading hover:text-brand-gold-dark transition-colors p-1"
           >
             <Icon name="bookmark" className="text-[18px]" />
           </button>
@@ -47,7 +47,7 @@ export default function SavedVerseCard({ verse }: { verse: SavedVerse }) {
         <p
           dir="rtl"
           lang="ar"
-          className="font-arabic-display text-brand-maroon text-start leading-relaxed text-lg sm:text-xl"
+          className="font-arabic-display text-brand-heading text-start leading-relaxed text-lg sm:text-xl"
         >
           {verse.arabic}
         </p>
@@ -60,14 +60,14 @@ export default function SavedVerseCard({ verse }: { verse: SavedVerse }) {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-maroon text-white hover:bg-[#5b2838] border border-brand-gold/70 rounded-lg text-[12px] font-semibold transition-colors cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-maroon text-white hover:bg-brand-maroon-dark border border-brand-gold/70 rounded-lg text-[12px] font-semibold transition-colors cursor-pointer shadow-sm"
           >
             <Icon name="edit_note" className="text-[16px] text-brand-gold" />
             <span>{t.verse.reflectOnVerse}</span>
           </button>
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-cream hover:bg-brand-gold/10 border border-brand-gold rounded-lg text-[12px] text-brand-maroon font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-cream hover:bg-brand-gold/10 border border-brand-gold rounded-lg text-[12px] text-brand-heading font-semibold transition-colors cursor-pointer"
           >
             <Icon name="menu_book" className="text-[16px] text-brand-gold" />
             <span>{t.verse.readInContext}</span>

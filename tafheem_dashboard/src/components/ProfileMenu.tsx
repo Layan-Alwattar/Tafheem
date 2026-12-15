@@ -52,7 +52,7 @@ export default function ProfileMenu() {
         <div className="w-7 h-7 rounded-full bg-brand-maroon text-brand-gold flex items-center justify-center font-bold text-xs shadow-sm">
           {USER.displayName[0]}
         </div>
-        <span className="font-semibold text-brand-maroon group-hover:text-brand-maroon-dark transition-colors text-[12px]">
+        <span className="font-semibold text-brand-heading group-hover:text-brand-heading-hover transition-colors text-[12px]">
           {USER.displayName}
         </span>
         <Icon
@@ -70,7 +70,7 @@ export default function ProfileMenu() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <p className="text-[14px] font-bold text-brand-maroon truncate font-headline-sm">
+                  <p className="text-[14px] font-bold text-brand-heading truncate font-headline-sm">
                     {USER.displayName}
                   </p>
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" />
@@ -91,13 +91,13 @@ export default function ProfileMenu() {
                 key={item.key}
                 href="#"
                 onClick={(e) => e.preventDefault()}
-                className="flex items-center gap-2.5 px-3.5 py-2 text-[13px] text-on-surface-variant hover:text-brand-maroon hover:bg-brand-gold/15 transition-colors group"
+                className="flex items-center gap-2.5 px-3.5 py-2 text-[13px] text-on-surface-variant hover:text-brand-heading hover:bg-brand-gold/15 transition-colors group"
               >
                 <Icon
                   name={item.icon}
                   className="text-[18px] text-brand-gold"
                 />
-                <span className="font-medium text-on-surface group-hover:text-brand-maroon">
+                <span className="font-medium text-on-surface group-hover:text-brand-heading">
                   {t.header[item.key]}
                 </span>
               </a>

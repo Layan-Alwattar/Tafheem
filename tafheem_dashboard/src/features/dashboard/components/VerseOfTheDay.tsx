@@ -7,11 +7,11 @@ export default async function VerseOfTheDay() {
   const { locale, t } = await getI18n();
 
   return (
-    <section className="relative overflow-hidden rounded-lg border border-brand-gold/80 shadow-gold-md py-7 px-8 bg-[linear-gradient(135deg,rgba(253,248,238,0.95)_0%,rgba(254,252,247,0.8)_50%,rgba(247,244,231,0.9)_100%)]">
+    <section className="relative overflow-hidden rounded-lg border border-brand-gold/80 shadow-gold-md py-7 px-8 bg-hero">
       <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-3 flex-1">
           <div className="flex items-center gap-2.5">
-            <span className="px-2.5 py-0.5 rounded bg-brand-gold/20 border border-brand-gold text-brand-maroon font-bold tracking-wide text-[10px]">
+            <span className="px-2.5 py-0.5 rounded bg-brand-gold/20 border border-brand-gold text-brand-heading font-bold tracking-wide text-[10px]">
               {t.verse.label}
             </span>
             <span className="text-brand-gold-dark font-medium text-[11px]">
@@ -27,7 +27,7 @@ export default async function VerseOfTheDay() {
           <div className="flex flex-wrap items-center gap-3 pt-1 text-[12px]">
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 text-brand-maroon font-semibold hover:text-brand-gold-dark transition-colors cursor-pointer text-[12px]"
+              className="inline-flex items-center gap-1.5 text-brand-heading font-semibold hover:text-brand-gold-dark transition-colors cursor-pointer text-[12px]"
             >
               <Icon name="menu_book" className="text-[17px] text-brand-gold" />
               <span>{t.verse.readInContext}</span>
@@ -35,7 +35,7 @@ export default async function VerseOfTheDay() {
             <span className="text-brand-gold text-xs">✦</span>
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 text-brand-gold-dark hover:text-brand-maroon font-semibold transition-colors cursor-pointer text-[12px]"
+              className="inline-flex items-center gap-1.5 text-brand-gold-dark hover:text-brand-heading font-semibold transition-colors cursor-pointer text-[12px]"
             >
               <Icon name="edit_note" className="text-[17px] text-brand-gold" />
               <span>{t.verse.reflectOnVerse}</span>
@@ -46,7 +46,7 @@ export default async function VerseOfTheDay() {
           <p
             dir="rtl"
             lang="ar"
-            className="font-arabic-display text-brand-maroon leading-relaxed text-lg sm:text-xl"
+            className="font-arabic-display text-brand-heading leading-relaxed text-lg sm:text-xl"
           >
             {verse.arabic}
           </p>

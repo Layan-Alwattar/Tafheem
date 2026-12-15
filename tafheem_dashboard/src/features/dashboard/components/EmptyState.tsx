@@ -12,7 +12,7 @@ export default function EmptyState({ filtersActive, onClear }: EmptyStateProps) 
 
   return (
     <div className="py-12 text-center space-y-3 rounded-lg border border-dashed border-brand-gold/60 bg-brand-cream">
-      <p className="font-headline-sm text-brand-maroon font-bold">
+      <p className="font-headline-sm text-brand-heading font-bold">
         {filtersActive ? t.empty.noMatch : t.empty.nothing}
       </p>
       {filtersActive && (

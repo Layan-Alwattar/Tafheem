@@ -17,7 +17,7 @@ export default function LanguageSwitcher() {
       aria-label={t.header.switchLanguageLabel}
       title={t.header.switchLanguageLabel}
       lang={target}
-      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-brand-gold bg-brand-cream px-3 text-[13px] font-semibold text-brand-maroon transition-all hover:shadow-gold-md disabled:opacity-60 cursor-pointer"
+      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-brand-gold bg-brand-cream px-3 text-[13px] font-semibold text-brand-heading transition-all hover:shadow-gold-md disabled:opacity-60 cursor-pointer"
     >
       <span className="material-symbols-outlined text-[17px] text-brand-gold">translate</span>
       <span className={target === 'ar' ? 'font-arabic-display text-[15px]' : 'font-body-md'}>

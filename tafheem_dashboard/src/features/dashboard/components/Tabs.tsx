@@ -52,8 +52,8 @@ export default function Tabs({ active, onChange, shown }: TabsProps) {
               onClick={() => onChange(tab.key)}
               className={`px-4 py-3 border-b-[3px] font-headline-sm flex items-center gap-2 transition-all cursor-pointer -mb-[2px] text-[14px] ${
                 isActive
-                  ? 'border-brand-gold text-brand-maroon font-bold'
-                  : 'border-transparent text-on-surface-variant font-medium rounded-t hover:text-brand-maroon hover:bg-brand-gold/10'
+                  ? 'border-brand-gold text-brand-heading font-bold'
+                  : 'border-transparent text-on-surface-variant font-medium rounded-t hover:text-brand-heading hover:bg-brand-gold/10'
               }`}
             >
               <Icon name={tab.icon} className={`text-[18px] ${isActive ? 'text-brand-gold' : ''}`} />

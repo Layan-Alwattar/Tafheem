@@ -10,7 +10,7 @@ export default async function NotFound() {
       <p className="text-brand-gold-dark font-semibold text-[11px] tracking-wider uppercase">
         {t.notFound.eyebrow}
       </p>
-      <h1 className="font-headline-md text-brand-maroon font-bold text-2xl">{t.notFound.title}</h1>
+      <h1 className="font-headline-md text-brand-heading font-bold text-2xl">{t.notFound.title}</h1>
       <p className="font-serif-text text-on-surface-variant">{t.notFound.body}</p>
       <Link
         href="/"

@@ -59,7 +59,7 @@ export default function BookmarksPanel({
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs transition-all ${
                   isActive
                     ? "font-semibold bg-brand-maroon text-white shadow-sm"
-                    : "font-medium text-on-surface-variant hover:text-brand-maroon hover:bg-brand-gold/15"
+                    : "font-medium text-on-surface-variant hover:text-brand-heading hover:bg-brand-gold/15"
                 }`}
               >
                 <Icon name={v.icon} className="text-[15px] text-brand-gold" />

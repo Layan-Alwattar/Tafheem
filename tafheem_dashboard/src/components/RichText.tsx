@@ -7,7 +7,7 @@ export default function RichText({ text }: { text: string }) {
     <>
       {text.split(ARABIC_RUN).map((part, i) =>
         i % 2 === 1 ? (
-          <span key={i} lang="ar" className="font-arabic-display text-[15px] text-brand-maroon font-bold">
+          <span key={i} lang="ar" className="font-arabic-display text-[15px] text-brand-heading font-bold">
             {part}
           </span>
         ) : (

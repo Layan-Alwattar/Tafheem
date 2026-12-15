@@ -1,20 +1,88 @@
 @import "tailwindcss";
 @plugin '@tailwindcss/forms';
 
-/* Design tokens (Tailwind v4: configured in CSS, no tailwind.config.js) */
+/* `dark:` variant follows the .dark class on <html> (set from the theme cookie) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Theme values: light is the default, .dark overrides ---------- */
+:root {
+  --brand-maroon: #703346; /* fills: buttons, active pills */
+  --brand-maroon-dark: #5a2737; /* hover for maroon fills */
+  --brand-heading: #703346; /* maroon used as TEXT (headings, titles, icons) */
+  --brand-heading-hover: #5a2737;
+  --brand-gold: #dbbc47;
+  --brand-gold-dark: #8a7122; /* gold used as TEXT (eyebrows, links, hover) */
+  --brand-on-gold: #703346; /* text/icons sitting on a solid gold fill */
+  --brand-cream: #fefcf7; /* card surface */
+  --brand-parchment: #f7f4e7; /* page background */
+  --brand-inset: #f7f4e7; /* surface nested inside a card */
+  --on-surface: #1c1c14;
+  --on-surface-variant: #514347;
+  --outline: #847377;
+  --outline-variant: #e5dec9;
+  --error: #ba1a1a;
+
+  --brand-shadow-sm: 0 2px 8px rgba(219, 188, 71, 0.06);
+  --brand-shadow-md: 0 2px 12px rgba(219, 188, 71, 0.12);
+  --brand-shadow-hover: 0 4px 16px rgba(219, 188, 71, 0.14);
+  --brand-shadow-header: 0 2px 14px rgba(112, 51, 70, 0.04);
+  --brand-shadow-menu: 0 4px 20px rgba(112, 51, 70, 0.12);
+
+  --hero-gradient: linear-gradient(
+    135deg,
+    rgba(253, 248, 238, 0.95) 0%,
+    rgba(254, 252, 247, 0.8) 50%,
+    rgba(247, 244, 231, 0.9) 100%
+  );
+}
+
+.dark {
+  color-scheme: dark; /* native selects, scrollbars, form controls */
+
+  --brand-maroon: #703346;
+  --brand-maroon-dark: #8e445b;
+  --brand-heading: #f7f4e7;
+  --brand-heading-hover: #dbbc47;
+  --brand-gold: #dbbc47;
+  --brand-gold-dark: #dbbc47;
+  --brand-on-gold: #1b1518;
+  --brand-cream: #251d21;
+  --brand-parchment: #1b1518;
+  --brand-inset: #2f252a;
+  --on-surface: #f7f4e7;
+  --on-surface-variant: #c9b8bd;
+  --outline: #9a8a90;
+  --outline-variant: #43343b;
+  --error: #ef4444;
+
+  --brand-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --brand-shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.35);
+  --brand-shadow-hover: 0 10px 28px -4px rgba(0, 0, 0, 0.45);
+  --brand-shadow-header: 0 2px 14px rgba(0, 0, 0, 0.35);
+  --brand-shadow-menu: 0 8px 24px -4px rgba(0, 0, 0, 0.5);
+
+  --hero-gradient: linear-gradient(135deg, #251d21 0%, #1b1518 100%);
+}
+
+/* Design tokens (Tailwind v4: configured in CSS, no tailwind.config.js).
+   `inline` + var() keeps utilities pointing at the live theme values above. */
 @theme inline {
-  --color-primary: #703346;
-  --color-brand-maroon: #703346;
-  --color-brand-maroon-dark: #5a2737;
-  --color-brand-gold: #dbbc47;
-  --color-brand-gold-dark: #8a7122;
-  --color-brand-cream: #fefcf7;
-  --color-brand-parchment: #f7f4e7;
-  --color-on-surface: #1c1c14;
-  --color-on-surface-variant: #514347;
-  --color-outline: #847377;
-  --color-outline-variant: #e5dec9;
-  --color-error: #ba1a1a;
+  --color-primary: var(--brand-maroon);
+  --color-brand-maroon: var(--brand-maroon);
+  --color-brand-maroon-dark: var(--brand-maroon-dark);
+  --color-brand-heading: var(--brand-heading);
+  --color-brand-heading-hover: var(--brand-heading-hover);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-dark: var(--brand-gold-dark);
+  --color-brand-on-gold: var(--brand-on-gold);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-parchment: var(--brand-parchment);
+  --color-brand-inset: var(--brand-inset);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-error: var(--error);
 
   --font-headline-md: var(--font-playfair), var(--font-amiri), serif;
   --font-headline-sm: var(--font-playfair), var(--font-amiri), serif;
@@ -23,11 +91,16 @@
   --font-arabic-display: var(--font-amiri), serif;
   --font-serif-text: var(--font-source-serif), var(--font-amiri), serif;
 
-  --shadow-gold-sm: 0 2px 8px rgba(219, 188, 71, 0.06);
-  --shadow-gold-md: 0 2px 12px rgba(219, 188, 71, 0.12);
-  --shadow-gold-hover: 0 4px 16px rgba(219, 188, 71, 0.14);
-  --shadow-header: 0 2px 14px rgba(112, 51, 70, 0.04);
-  --shadow-menu: 0 4px 20px rgba(112, 51, 70, 0.12);
+  --shadow-gold-sm: var(--brand-shadow-sm);
+  --shadow-gold-md: var(--brand-shadow-md);
+  --shadow-gold-hover: var(--brand-shadow-hover);
+  --shadow-header: var(--brand-shadow-header);
+  --shadow-menu: var(--brand-shadow-menu);
+}
+
+/* Hero/feature card background (used by Verse of the Day and the Qur'an hero) */
+@utility bg-hero {
+  background-image: var(--hero-gradient);
 }
 
 html,
@@ -35,5 +108,5 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background-color: var(--color-brand-parchment);
+  background-color: var(--brand-parchment);
 }

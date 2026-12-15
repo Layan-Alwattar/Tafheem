@@ -6,7 +6,7 @@ interface TagBadgeProps {
 export default function TagBadge({ label, size = 'md' }: TagBadgeProps) {
   return (
     <span
-      className={`whitespace-nowrap px-2.5 py-0.5 rounded-lg bg-brand-gold/15 border border-brand-gold/60 text-brand-maroon font-medium ${
+      className={`whitespace-nowrap px-2.5 py-0.5 rounded-lg bg-brand-gold/15 border border-brand-gold/60 text-brand-heading font-medium ${
         size === 'sm' ? 'text-[10px]' : 'text-[11px]'
       }`}
     >

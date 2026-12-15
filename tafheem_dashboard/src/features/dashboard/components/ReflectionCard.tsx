@@ -37,7 +37,7 @@ export default function ReflectionCard({ reflection: r }: { reflection: Reflecti
           {variant === 'private' ? (
             <span className="w-2 h-2 rounded-full bg-brand-gold" />
           ) : (
-            <span className="px-2 py-0.5 rounded bg-brand-gold/20 border border-brand-gold text-brand-maroon text-[11px] font-bold">
+            <span className="px-2 py-0.5 rounded bg-brand-gold/20 border border-brand-gold text-brand-heading text-[11px] font-bold">
               {variant === 'public' ? c.badgePublished : c.badgeReflection}
             </span>
           )}
@@ -60,7 +60,7 @@ export default function ReflectionCard({ reflection: r }: { reflection: Reflecti
       <div>
         <h3
           dir="auto"
-          className="font-headline-sm text-[16px] text-brand-maroon font-bold hover:text-brand-gold-dark transition-colors cursor-pointer"
+          className="font-headline-sm text-[16px] text-brand-heading font-bold hover:text-brand-gold-dark transition-colors cursor-pointer"
         >
           {r.title}
         </h3>
@@ -88,7 +88,7 @@ export default function ReflectionCard({ reflection: r }: { reflection: Reflecti
               <button
                 type="button"
                 title={c.shareTitle}
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-cream hover:bg-brand-gold/10 border border-brand-gold rounded-lg text-[11px] text-brand-maroon font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-cream hover:bg-brand-gold/10 border border-brand-gold rounded-lg text-[11px] text-brand-heading font-semibold transition-colors cursor-pointer"
               >
                 <Icon name="share" className="text-[15px] text-brand-gold" />
                 <span>{c.share}</span>
