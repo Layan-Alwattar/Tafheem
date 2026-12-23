@@ -3,20 +3,28 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import Icon from '@/components/Icon';
-import { format } from '@/i18n/config';
-import { localizedSurahName } from '@/i18n/format';
-import { useI18n } from '@/i18n/I18nProvider';
 import { QURAN_SURAHS, type Juz, type QuranSurah } from '@/data/quran';
+import { format } from '@/i18n/config';
+import { localizedAyahCount, localizedSurahName } from '@/i18n/format';
+import { useI18n } from '@/i18n/I18nProvider';
 import { readerHref } from '../links';
 import { filterJuz, filterSurahs } from '../search';
 import { useQuranSearch } from './QuranSearchProvider';
+import SurahMark from './SurahMark';
 
 type Tab = 'surah' | 'juz' | 'revelation';
 
 const CARD_CLASS =
-  'group flex items-center justify-between gap-2.5 p-3.5 rounded-lg bg-brand-cream border border-brand-gold/50 hover:border-brand-gold shadow-gold-sm hover:shadow-gold-hover transition-all';
+  'group flex items-center justify-between gap-3 p-4 rounded-xl bg-brand-cream border border-outline-variant hover:border-brand-gold shadow-gold-sm transition-all';
+
+// The number sits in a ring drawn by ::before, which fills maroon when the card is hovered.
 const BADGE_CLASS =
-  'w-9 h-9 rounded-full bg-brand-inset border border-brand-gold/50 flex items-center justify-center text-[12px] font-bold text-brand-gold-dark transition-colors shrink-0 group-hover:bg-brand-gold group-hover:border-brand-gold group-hover:text-brand-on-gold';
+  'relative z-0 w-10 h-10 shrink-0 flex items-center justify-center text-[13px] font-bold text-brand-heading transition-colors ' +
+  'before:absolute before:inset-0.5 before:-z-10 before:rounded-full before:bg-brand-inset before:border before:border-outline-variant before:transition-colors ' +
+  'group-hover:text-hero-text group-hover:before:bg-brand-maroon group-hover:before:border-brand-maroon';
+
+const MARK_CLASS =
+  'text-on-surface transition-colors group-hover:text-brand-heading dark:group-hover:text-brand-gold';
 
 export default function SurahDirectory() {
   const { t, locale, formatNumber } = useI18n();
@@ -55,8 +63,11 @@ export default function SurahDirectory() {
 
   return (
     <section>
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-brand-gold/30">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-brand-cream border border-brand-gold/50 shadow-sm self-start" role="tablist">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-outline-variant">
+        <div
+          className="inline-flex items-center gap-1 p-1 rounded-full bg-brand-cream border border-outline-variant self-start"
+          role="tablist"
+        >
           {tabs.map((tb) => {
             const active = tb.key === tab;
             return (
@@ -68,8 +79,8 @@ export default function SurahDirectory() {
                 onClick={() => setTab(tb.key)}
                 className={`px-4 py-1.5 rounded-full text-[13px] transition-all cursor-pointer ${
                   active
-                    ? 'font-semibold bg-brand-maroon text-white shadow-sm'
-                    : 'font-medium text-on-surface-variant hover:text-brand-heading hover:bg-brand-gold/15'
+                    ? 'font-semibold bg-brand-maroon text-white shadow-gold-sm'
+                    : 'font-medium text-on-surface-variant hover:text-brand-heading'
                 }`}
               >
                 {tb.label}
@@ -81,35 +92,32 @@ export default function SurahDirectory() {
         <button
           type="button"
           onClick={() => setAsc((v) => !v)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-cream border border-brand-gold/60 hover:border-brand-gold text-[12.5px] font-semibold text-brand-heading transition-colors cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-cream border border-outline-variant hover:border-brand-gold text-[12.5px] font-semibold text-on-surface transition-colors cursor-pointer self-start sm:self-auto"
         >
-          <span className="text-brand-gold-dark font-medium">{t.quran.sort}</span>
+          <span className="text-on-surface-variant font-medium">{t.quran.sort}</span>
           <span>{asc ? t.quran.ascending : t.quran.descending}</span>
-          <Icon name={asc ? 'arrow_upward' : 'arrow_downward'} className="text-[16px] text-brand-gold" />
+          <Icon name={asc ? 'arrow_upward' : 'arrow_downward'} className="text-[16px] text-brand-heading" />
         </button>
       </div>
 
-      <div className="mt-4 mb-4 flex items-center justify-between gap-3 text-[12.5px] text-on-surface-variant">
-        <span>{countText}</span>
-        <span className="hidden sm:inline">{t.quran.clickToOpen}</span>
-      </div>
+      <div className="mt-4 mb-4 text-[12.5px] text-on-surface-variant">{countText}</div>
 
       {empty ? (
-        <div className="py-12 text-center rounded-lg border border-dashed border-brand-gold/60 bg-brand-cream font-headline-sm text-brand-heading font-bold">
+        <div className="py-12 text-center rounded-xl border border-dashed border-brand-gold/60 bg-brand-cream font-headline-sm text-brand-heading font-bold">
           {t.quran.noResults}
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {tab === 'juz'
             ? juz.map((j) => (
                 <Link key={j.number} href={readerHref(j.start.surah, j.start.ayah)} className={CARD_CLASS}>
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <div className={BADGE_CLASS}>{formatNumber(j.number)}</div>
                     <div className="min-w-0">
-                      <p className="text-[14px] font-bold text-brand-heading truncate">
+                      <p className="text-[14.5px] font-bold text-on-surface truncate">
                         {format(t.quran.juz, { n: formatNumber(j.number) })}
                       </p>
-                      <p className="text-[11.5px] text-on-surface-variant truncate">
+                      <p className="text-[12px] text-on-surface-variant truncate">
                         {ref(j.start.surah, j.start.ayah)} – {ref(j.end.surah, j.end.ayah)}
                       </p>
                     </div>
@@ -117,7 +125,7 @@ export default function SurahDirectory() {
                   <p
                     lang="ar"
                     dir="rtl"
-                    className="font-arabic-display text-[17px] text-brand-heading leading-none shrink-0 transition-colors group-hover:text-brand-gold-dark"
+                    className={`font-arabic-display text-[18px] leading-none shrink-0 ${MARK_CLASS}`}
                   >
                     {j.arabic}
                   </p>
@@ -125,7 +133,7 @@ export default function SurahDirectory() {
               ))
             : surahs.map((s) => {
                 const badge = tab === 'revelation' ? s.revelationOrder : s.number;
-                const title = isAr ? s.arabic : s.name;
+                const title = isAr ? format(t.quran.surahTitle, { name: s.arabic }) : s.name;
                 const subtitle = isAr
                   ? place(s)
                   : tab === 'revelation'
@@ -133,32 +141,24 @@ export default function SurahDirectory() {
                     : s.meaning;
                 return (
                   <Link key={s.number} href={readerHref(s.number)} className={CARD_CLASS}>
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-3.5 min-w-0">
                       <div className={BADGE_CLASS}>{formatNumber(badge)}</div>
                       <div className="min-w-0">
                         <p
-                          className={`font-bold text-brand-heading truncate ${
-                            isAr ? 'font-arabic-display text-[16px]' : 'text-[14px]'
+                          className={`font-bold text-on-surface truncate ${
+                            isAr ? 'font-arabic-display text-[17px]' : 'text-[14.5px]'
                           }`}
                         >
                           {tab === 'revelation' ? `${formatNumber(s.number)}. ` : ''}
                           {title}
                         </p>
-                        <p className="text-[11.5px] text-on-surface-variant truncate">{subtitle}</p>
+                        <p className="text-[12px] text-on-surface-variant truncate">{subtitle}</p>
                       </div>
                     </div>
                     <div className="text-end shrink-0">
-                      {isAr ? (
-                        <p dir="ltr" className="font-headline-sm text-[13px] text-brand-heading leading-none transition-colors group-hover:text-brand-gold-dark">
-                          {s.name}
-                        </p>
-                      ) : (
-                        <p lang="ar" dir="rtl" className="font-arabic-display text-[18px] text-brand-heading leading-none transition-colors group-hover:text-brand-gold-dark">
-                          {s.arabic}
-                        </p>
-                      )}
+                      <SurahMark surah={s} size="md" className={`block ${MARK_CLASS}`} />
                       <p className="text-[11px] font-medium text-on-surface-variant mt-1">
-                        {format(t.quran.ayahsCount, { count: formatNumber(s.ayahCount) })}
+                        {localizedAyahCount(locale, t, s.ayahCount)}
                       </p>
                     </div>
                   </Link>

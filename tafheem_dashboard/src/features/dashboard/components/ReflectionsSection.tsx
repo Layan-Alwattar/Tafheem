@@ -53,17 +53,20 @@ export default function ReflectionsSection() {
   return (
     <section className="space-y-4">
       <Tabs active={activeTab} onChange={changeTab} shown={shown[activeTab]} />
-      <FilterBar
-        filters={filters}
-        onChange={setFilters}
-        surahs={getAvailableSurahs(base)}
-        tags={getAvailableTags(base)}
-      />
+      {/* Nothing on this tab at all -> nothing to filter. (Zero matches keeps the bar, so filters can be cleared.) */}
+      {base.length > 0 && (
+        <FilterBar
+          filters={filters}
+          onChange={setFilters}
+          surahs={getAvailableSurahs(base)}
+          tags={getAvailableTags(base)}
+        />
+      )}
 
       {activeTab === 'private' && (
         <div className="space-y-4" role="tabpanel">
           {privateList.length === 0 ? (
-            <EmptyState filtersActive={filtersActive} onClear={clearFilters} />
+            <EmptyState variant="private" filtersActive={filtersActive} onClear={clearFilters} />
           ) : (
             privateList.map((r) => <ReflectionCard key={r.id} reflection={r} />)
           )}
@@ -73,7 +76,7 @@ export default function ReflectionsSection() {
       {activeTab === 'public' && (
         <div className="space-y-4" role="tabpanel">
           {publicList.length === 0 ? (
-            <EmptyState filtersActive={filtersActive} onClear={clearFilters} />
+            <EmptyState variant="public" filtersActive={filtersActive} onClear={clearFilters} />
           ) : (
             publicList.map((r) => <ReflectionCard key={r.id} reflection={r} />)
           )}

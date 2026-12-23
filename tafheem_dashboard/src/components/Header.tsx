@@ -17,28 +17,31 @@ const NAV_ITEMS = [
 
 export default function Header() {
   const pathname = usePathname();
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const hasUnread = USER.notifications.some((n) => !n.read);
 
   return (
-    <header className="fixed top-0 start-0 end-0 z-50 backdrop-blur-md border-b border-brand-gold/30 shadow-header bg-brand-parchment/85">
-      <div className="max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 relative flex items-center justify-between">
-        {/* Start: brand (always laid out LTR so the Latin + Arabic wordmark stays intact) */}
+    <header className="fixed top-0 start-0 end-0 z-50 h-[50px] backdrop-blur-md border-b-[1.5px] border-brand-gold/45 shadow-header bg-brand-cream">
+      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 relative flex items-center justify-between">
+        {/* Start: brand (always laid out LTR, Arabic mark first, so the lockup is identical in both languages) */}
         <div className="flex items-center justify-start z-10">
           <Link
             className="flex items-center gap-2.5 group"
             href="/"
             title={t.header.home}
           >
-            <div
-              dir="ltr"
-              className={`flex items-baseline gap-2 ${locale === "ar" ? "flex-row-reverse" : ""}`}
-            >
-              <span className="font-headline-sm text-brand-heading tracking-tight font-bold group-hover:text-brand-heading-hover transition-colors text-xl">
-                Tafheem
-              </span>
-              <span className="font-arabic-display text-brand-gold font-semibold leading-none text-xl">
+            <div dir="ltr" className="flex items-baseline gap-2">
+              <span
+                lang="ar"
+                className="font-arabic-display text-brand-gold font-semibold leading-none text-2xl"
+              >
                 تفهيم
+              </span>
+              <span
+                lang="en"
+                className="font-headline-sm text-brand-heading tracking-tight font-bold group-hover:text-brand-heading-hover transition-colors text-2xl leading-none whitespace-nowrap"
+              >
+                Tafheem
               </span>
             </div>
           </Link>
@@ -46,7 +49,7 @@ export default function Header() {
 
         {/* Center: absolutely centered nav capsule */}
         <div className="absolute left-1/2 -translate-x-1/2 z-10 hidden md:block">
-          <nav className="flex items-center gap-1 p-1 bg-brand-cream border border-brand-gold/50 rounded-full shadow-[0_2px_10px_rgba(219,188,71,0.12)]">
+          <nav className="flex items-center gap-1 p-0.5 bg-brand-cream border border-brand-gold/50 rounded-full shadow-[0_2px_10px_rgba(219,188,71,0.12)]">
             {NAV_ITEMS.map((item) => {
               const label = t.nav[item.key];
               const isActive =
@@ -58,21 +61,24 @@ export default function Header() {
                   key={item.key}
                   href={item.href}
                   aria-current="page"
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-maroon text-white font-semibold shadow-sm transition-all text-[12px]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-maroon text-white font-semibold shadow-sm transition-all text-[12px]"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" />
+                  {item.icon && (
+                    <Icon name={item.icon} className="text-[15px] text-brand-gold" />
+                  )}
                   <span>{label}</span>
                 </Link>
               ) : (
                 <Link
                   key={item.key}
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-brand-heading hover:bg-brand-gold/15 font-medium transition-colors text-[12px]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-on-surface-variant hover:text-brand-heading hover:bg-brand-gold/15 font-medium transition-colors text-[12px]"
                 >
                   {item.icon && (
                     <Icon
                       name={item.icon}
-                      className="text-[17px] text-brand-gold"
+                      className="text-[15px] text-brand-gold"
                     />
                   )}
                   <span>{label}</span>

@@ -8,6 +8,7 @@
 :root {
   --brand-maroon: #703346; /* fills: buttons, active pills */
   --brand-maroon-dark: #5a2737; /* hover for maroon fills */
+  --brand-maroon-hover: #813b51; /* hover for the newer pill buttons (lighter than the fill) */
   --brand-heading: #703346; /* maroon used as TEXT (headings, titles, icons) */
   --brand-heading-hover: #5a2737;
   --brand-gold: #dbbc47;
@@ -34,6 +35,12 @@
     rgba(254, 252, 247, 0.8) 50%,
     rgba(247, 244, 231, 0.9) 100%
   );
+
+  /* Qur'an reader hero: solid maroon band */
+  --hero-maroon-from: #551d35;
+  --hero-maroon-via: #703346;
+  --hero-maroon-to: #5a2438;
+  --hero-badge: #3d1325;
 }
 
 .dark {
@@ -41,6 +48,7 @@
 
   --brand-maroon: #703346;
   --brand-maroon-dark: #8e445b;
+  --brand-maroon-hover: #8e445b;
   --brand-heading: #f7f4e7;
   --brand-heading-hover: #dbbc47;
   --brand-gold: #dbbc47;
@@ -62,6 +70,11 @@
   --brand-shadow-menu: 0 8px 24px -4px rgba(0, 0, 0, 0.5);
 
   --hero-gradient: linear-gradient(135deg, #251d21 0%, #1b1518 100%);
+
+  --hero-maroon-from: #2a0e1a;
+  --hero-maroon-via: #4a1f32;
+  --hero-maroon-to: #331423;
+  --hero-badge: #1f0b14;
 }
 
 /* Design tokens (Tailwind v4: configured in CSS, no tailwind.config.js).
@@ -70,6 +83,8 @@
   --color-primary: var(--brand-maroon);
   --color-brand-maroon: var(--brand-maroon);
   --color-brand-maroon-dark: var(--brand-maroon-dark);
+  --color-brand-maroon-hover: var(--brand-maroon-hover);
+  --color-hero-badge: var(--hero-badge);
   --color-brand-heading: var(--brand-heading);
   --color-brand-heading-hover: var(--brand-heading-hover);
   --color-brand-gold: var(--brand-gold);
@@ -84,9 +99,9 @@
   --color-outline-variant: var(--outline-variant);
   --color-error: var(--error);
 
-  --font-headline-md: var(--font-playfair), var(--font-amiri), serif;
-  --font-headline-sm: var(--font-playfair), var(--font-amiri), serif;
-  --font-display-lg: var(--font-playfair), var(--font-amiri), serif;
+  --font-headline-md: var(--ff-headline);
+  --font-headline-sm: var(--ff-headline);
+  --font-display-lg: var(--ff-headline);
   --font-body-md: var(--font-inter), sans-serif;
   --font-arabic-display: var(--font-amiri), serif;
   --font-serif-text: var(--font-source-serif), var(--font-amiri), serif;
@@ -97,10 +112,51 @@
   --shadow-header: var(--brand-shadow-header);
   --shadow-menu: var(--brand-shadow-menu);
 }
+/* Text that sits on the always-dark maroon hero: the same in light and dark mode */
+@theme {
+  --color-hero-text: #fefcf7;
+  --color-hero-text-muted: rgb(247 244 231 / 0.9);
+  --color-hero-gold: #f6de7a;
+}
 
+/* Heading and serif body fonts, chosen by language */
+:root,
+:lang(en) {
+  --ff-headline: var(--font-playfair), var(--font-amiri), serif;
+  --ff-serif: var(--font-source-serif), var(--font-amiri), serif;
+}
+:lang(ar) {
+  --ff-headline: var(--font-amiri), serif;
+  --ff-serif: var(--font-amiri), serif;
+}
 /* Hero/feature card background (used by Verse of the Day and the Qur'an hero) */
 @utility bg-hero {
   background-image: var(--hero-gradient);
+}
+/* Qur'an reader hero band */
+@utility bg-hero-maroon {
+  background-image: linear-gradient(
+    to bottom right,
+    var(--hero-maroon-from),
+    var(--hero-maroon-via),
+    var(--hero-maroon-to)
+  );
+}
+
+/* Calligraphic surah names. Typing "001"..."114" renders the surah-name glyph.
+   Hotlinked from quran.com like the mockup; for production, download the woff2
+   into public/fonts/ and point src at /fonts/sura_names.woff2 instead. */
+@font-face {
+  font-family: 'SurahNames';
+  src: url('https://quran.com/fonts/quran/surah-names/v1/sura_names.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@utility font-surah-name {
+  font-family: 'SurahNames', var(--font-amiri), serif;
+  font-feature-settings: 'liga' 1, 'rlig' 1;
+  font-variant-ligatures: common-ligatures contextual;
 }
 
 html,

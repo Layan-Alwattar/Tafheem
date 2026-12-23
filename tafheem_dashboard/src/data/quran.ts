@@ -191,9 +191,12 @@ export const JUZ_LIST: Juz[] = [
 export const CONTINUE_READING = {
   surah: 1,
   ayah: 2,
-  /** 0 to 1 */
-  progress: 0.28,
   arabic: 'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ',
+  /** Translation shown under the verse, per UI language (swap for the user's chosen translation later). */
+  translation: {
+    en: 'All praise is due to Allah, Lord of the worlds —',
+    ar: 'الثناء الكامل لله ربّ العالمين',
+  },
 };
 
 export const ROOT_OF_THE_DAY = {

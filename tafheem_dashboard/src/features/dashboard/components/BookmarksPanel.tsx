@@ -86,6 +86,7 @@ export default function BookmarksPanel({
         {view === "verses" &&
           (verses.length === 0 ? (
             <EmptyState
+              variant="savedVerses"
               filtersActive={filtersActive}
               onClear={onClearFilters}
             />
@@ -96,8 +97,10 @@ export default function BookmarksPanel({
         {view === "reflections" &&
           (reflections.length === 0 ? (
             <EmptyState
+              variant="savedReflections"
               filtersActive={filtersActive}
               onClear={onClearFilters}
+              onViewVerses={() => setView("verses")}
             />
           ) : (
             reflections.map((r) => <ReflectionCard key={r.id} reflection={r} />)

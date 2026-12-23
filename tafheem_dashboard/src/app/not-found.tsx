@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PageContainer from '@/components/PageContainer';
 import { getI18n } from '@/i18n/server';
 
 // Not found page (error 404)
@@ -6,7 +7,7 @@ export default async function NotFound() {
   const { t } = await getI18n();
 
   return (
-    <div className="py-24 text-center space-y-4">
+    <PageContainer className="py-24 text-center space-y-4">
       <p className="text-brand-gold-dark font-semibold text-[11px] tracking-wider uppercase">
         {t.notFound.eyebrow}
       </p>
@@ -18,6 +19,6 @@ export default async function NotFound() {
       >
         {t.notFound.back}
       </Link>
-    </div>
+    </PageContainer>
   );
 }

@@ -1,7 +1,9 @@
 /**
  * One place to change where "open in the reader" points.
- * Adjust this if your reader route is not /quran/[surah].
+ * Adjust these if your reader routes change.
  */
+export const QURAN_HOME_HREF = '/quran-reader';
+
 export function readerHref(surah: number, ayah?: number): string {
-  return `/quran-reader/${surah}${ayah ? `#ayah-${ayah}` : ''}`;
+  return `${QURAN_HOME_HREF}/${surah}${ayah ? `#ayah-${ayah}` : ''}`;
 }
