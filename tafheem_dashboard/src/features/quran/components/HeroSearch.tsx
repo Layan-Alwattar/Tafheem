@@ -48,7 +48,7 @@ export default function HeroSearch() {
   }, [focused]);
 
   const open = () => {
-    const href = resolveJump(query);
+    const href = resolveJump(query, locale);
     if (href) {
       router.push(href);
     } else {
@@ -116,7 +116,7 @@ export default function HeroSearch() {
             {POPULAR_SURAHS.map((n) => {
               const surah = QURAN_SURAHS[n - 1];
               return (
-                <Link key={n} href={readerHref(n)} className={ROW_CLASS}>
+                <Link key={n} href={readerHref(n, undefined, locale)} className={ROW_CLASS}>
                   <span className="text-[13px] font-semibold text-on-surface">
                     {formatNumber(n)}. {format(t.quran.surahTitle, { name: localizedSurahName(locale, n) })}
                   </span>
@@ -124,7 +124,7 @@ export default function HeroSearch() {
                 </Link>
               );
             })}
-            <Link href={readerHref(2, 255)} className={ROW_CLASS}>
+            <Link href={readerHref(2, 255, locale)} className={ROW_CLASS}>
               <span className="text-[13px] font-semibold text-on-surface">{t.quran.ayatAlKursi}</span>
               <span lang="ar" dir="rtl" className="font-arabic-display text-[16px] text-brand-heading">
                 آية الكرسي

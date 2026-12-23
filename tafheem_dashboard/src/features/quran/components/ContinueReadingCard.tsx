@@ -15,7 +15,7 @@ export default async function ContinueReadingCard() {
 
   return (
     <Link
-      href={readerHref(cr.surah, cr.ayah)}
+      href={readerHref(cr.surah, cr.ayah, locale)}
       className="group block rounded-2xl bg-brand-cream text-on-surface p-1.5 shadow-[0_18px_40px_rgba(25,8,15,0.36)] border border-brand-gold/70 hover:border-brand-gold transition-all"
     >
       <div className="rounded-xl border border-brand-gold/40 bg-linear-to-b from-brand-cream to-brand-inset p-5">

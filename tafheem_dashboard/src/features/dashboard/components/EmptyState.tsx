@@ -62,12 +62,12 @@ export default function EmptyState({
   onClear,
   onViewVerses,
 }: EmptyStateProps) {
-  const { t, formatNumber } = useI18n();
+  const { t, formatNumber, locale } = useI18n();
   const e = t.empty;
 
   /** "Explore Today's Verse (93:3)" — built from VERSE_OF_THE_DAY and linked to that verse. */
   const exploreVerse = (
-    <Link href={readerHref(verse.surah, verse.ayah)} className={SECONDARY}>
+    <Link href={readerHref(verse.surah, verse.ayah, locale)} className={SECONDARY}>
       <Icon name="explore" className="text-[17px] text-brand-gold" />
       <span>
         {format(e.exploreVerse, {

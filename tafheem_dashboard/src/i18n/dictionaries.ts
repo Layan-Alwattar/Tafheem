@@ -1,5 +1,94 @@
 import type { Locale } from './config';
 
+// Reader (surah page) strings. English only for now: the Arabic dictionary reuses these until the Arabic reader design arrives.
+const readerStrings = {
+  // sub bar
+  openContents: 'Open surah navigation',
+  juz: 'Juz {n}',
+  viewVerse: 'Verse by Verse',
+  viewReading: 'Reading',
+  settings: 'Reader settings',
+  panel: 'Panel',
+  // banner
+  bannerTitle: '{n}. Surah {name}',
+  bannerMeta: '{count} verses · Click any Arabic word to inspect its root and lexicon, or open Reflections on any verse.',
+  listen: 'Listen',
+  reciter: 'Reciter:',
+  translation: 'Translation:',
+  audioSoon: 'Audio playback is not connected yet',
+  // verse card
+  bookmark: 'Bookmark verse',
+  bookmarked: 'Remove bookmark',
+  playVerse: 'Play verse audio',
+  copyVerse: 'Copy verse',
+  shareVerse: 'Copy link to verse',
+  reflectOnVerse: 'Reflect on verse',
+  reflections: 'Reflections',
+  wordExplorer: 'Word Explorer',
+  copied: 'Copied {ref}',
+  linkCopied: 'Copied link to {ref}',
+  // side panel
+  closePanel: 'Close panel',
+  root: 'Root',
+  rootLabel: 'Root:',
+  reflect: 'Reflect',
+  tools: 'Word Explorer Tools',
+  toolsHint: 'At least 1 tool must stay active.',
+  occurrences: 'Occurrences',
+  lexicon: "Lexicon (Lane's)",
+  arabicLexicon: 'Arabic Lexicon (معاجم)',
+  grammar: 'Grammar',
+  derivedForms: 'Derived Forms in Quran',
+  appearsTimes: "Appears {count} in the Qur'an",
+  occurrencesTitle: 'Occurrences in the Quran',
+  occurrencesTotal: '{count} Total',
+  sameTranslation: 'Same translation, different words',
+  comparedEntry: 'Compared Entry',
+  closeEntry: 'Close compared entry',
+  lexiconMeaning: 'Meaning',
+  lexiconEtymology: 'Etymology',
+  lexiconSource: 'Classical source',
+  partOfSpeech: 'Part of Speech',
+  lemma: 'Lemma',
+  definiteness: 'Definiteness',
+  grammarCase: 'Case',
+  gender: 'Gender',
+  number: 'Number',
+  pickWord: 'Select any Arabic word in the text to explore its root, occurrences and lexicon entries.',
+  reflectionsOn: 'Reflections on {ref}',
+  reflectionsSub: 'Shared by readers in the Tafheem community',
+  helpful: '{count} found this helpful',
+  noReflections: 'No reflections on this verse yet. Be the first to share one.',
+  // drawer
+  tabSurah: 'Surah',
+  tabVerse: 'Verse',
+  tabJuz: 'Juz',
+  navSearch: 'Search surah, or type 1:5...',
+  closeNav: 'Close navigation',
+  versesCount: '{count} verses',
+  noMatches: 'No matches',
+  versesOf: 'Verses of {name}',
+  // settings
+  settingsTitle: 'Reader Settings',
+  closeSettings: 'Close settings',
+  settingsArabic: 'Arabic',
+  settingsTranslation: 'Translation',
+  settingsWbw: 'Word By Word',
+  arabicSize: 'Arabic text size',
+  translationSize: 'Translation text size',
+  wbwSize: 'Word-by-word text size',
+  translator: 'Translator',
+  showTranslit: 'Show transliteration under each word',
+  showWbwTranslation: 'Show word-by-word meaning under each word',
+  decrease: 'Decrease',
+  increase: 'Increase',
+  // pager / empty
+  prevSurah: 'Prev: {name}',
+  nextSurah: 'Next: Surah {name}',
+  endOfSurah: 'End of Surah {name}',
+  noText: "The verse text for this surah isn't in the mock data yet. Al-Fātihah, Al-Baqarah (1–5) and Al-Ikhlāṣ are included.",
+};
+
 export const en = {
   meta: {
     title: 'Tafheem — Islamic Contemplative Journal',
@@ -174,6 +263,7 @@ export const en = {
     body: 'The page you’re looking for doesn’t exist or hasn’t been built yet.',
     back: 'Back to Dashboard',
   },
+  reader: readerStrings,
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };
@@ -354,6 +444,8 @@ export const ar: Dictionary = {
     body: 'الصفحة التي تبحث عنها غير موجودة أو لم يتم إنشاؤها بعد.',
     back: 'العودة إلى لوحة التحكم',
   },
+  // TODO(ar): translate once the Arabic reader design is ready
+  reader: { ...readerStrings },
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { en, ar };

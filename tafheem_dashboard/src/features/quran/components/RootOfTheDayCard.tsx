@@ -12,7 +12,7 @@ export default async function RootOfTheDayCard() {
 
   return (
     <Link
-      href={readerHref(surah, ayah)}
+      href={readerHref(surah, ayah, locale)}
       className="group flex flex-col justify-between rounded-lg bg-brand-cream border border-brand-gold/50 hover:border-brand-gold p-5 shadow-gold-sm hover:shadow-gold-hover transition-all"
     >
       <div>

@@ -110,7 +110,7 @@ export default function SurahDirectory() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {tab === 'juz'
             ? juz.map((j) => (
-                <Link key={j.number} href={readerHref(j.start.surah, j.start.ayah)} className={CARD_CLASS}>
+                <Link key={j.number} href={readerHref(j.start.surah, j.start.ayah, locale)} className={CARD_CLASS}>
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div className={BADGE_CLASS}>{formatNumber(j.number)}</div>
                     <div className="min-w-0">
@@ -140,7 +140,7 @@ export default function SurahDirectory() {
                     ? `${s.meaning} · ${place(s)}`
                     : s.meaning;
                 return (
-                  <Link key={s.number} href={readerHref(s.number)} className={CARD_CLASS}>
+                  <Link key={s.number} href={readerHref(s.number, undefined, locale)} className={CARD_CLASS}>
                     <div className="flex items-center gap-3.5 min-w-0">
                       <div className={BADGE_CLASS}>{formatNumber(badge)}</div>
                       <div className="min-w-0">
