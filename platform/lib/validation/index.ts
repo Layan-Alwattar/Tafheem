@@ -44,7 +44,7 @@ export const createReflectionSchema = z.object({
   ayah_number: z.coerce.number().int().min(1).max(286),
   title: z.string().trim().max(MAX_TITLE, `Title must be at most ${MAX_TITLE} characters`).optional(),
   body: z.string().trim().min(1, "Reflection body is required").max(MAX_BODY),
-  tags: z.array(z.string().trim().min(1).max(50)).max(20).optional(),
+  tags: z.array(z.string().trim().min(1).max(50)).max(5, "Up to 5 tags").optional(),
   language: reflectionLanguage.optional(),
 });
 
@@ -53,7 +53,7 @@ export const updateReflectionSchema = z
     // null or "" clears the title.
     title: z.string().trim().max(MAX_TITLE).nullable().optional(),
     body: z.string().trim().min(1).max(MAX_BODY).optional(),
-    tags: z.array(z.string().trim().min(1).max(50)).max(20).optional(),
+    tags: z.array(z.string().trim().min(1).max(50)).max(5, "Up to 5 tags").optional(),
     language: reflectionLanguage.optional(),
   })
   .refine((v) => v.title !== undefined || v.body !== undefined || v.tags !== undefined || v.language !== undefined, {
