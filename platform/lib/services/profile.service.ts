@@ -11,7 +11,7 @@ type DB = SupabaseClient<Database>;
 const PROFILE_COLS =
   "id, display_name, gender, country, bio, role, suspended, banned, created_at";
 const REFLECTION_COLS =
-  "id, user_id, surah_number, ayah_number, title, body, privacy, is_published, published_body, tags, created_at, updated_at";
+  "id, user_id, surah_number, ayah_number, title, language, body, privacy, is_published, published_body, tags, created_at, updated_at";
 
 export async function getProfile(db: DB, userId: string): Promise<Profile> {
   const { data, error } = await db

@@ -9,9 +9,11 @@ export async function GET(req: Request) {
     const tag = url.searchParams.get("tag") ?? undefined;
     const surah = url.searchParams.get("surah");
     const ayah = url.searchParams.get("ayah");
-    // `lang` is accepted for forward-compat; translations are EN-only in MVP.
+    // `lang` = en | ar filters by the reflection's language; omit for all.
+    const lang = url.searchParams.get("lang");
     const reflections = await listPublic(supabase, {
       tag,
+      language: lang === "en" || lang === "ar" ? lang : undefined,
       surah: surah ? Number(surah) : undefined,
       ayah: ayah ? Number(ayah) : undefined,
     });

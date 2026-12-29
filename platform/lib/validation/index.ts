@@ -37,6 +37,7 @@ export const resetPasswordSchema = z.object({
 // Longest surah (Al-Baqarah) has 286 ayahs; cap the body to bound payload size.
 const MAX_BODY = 50_000;
 const MAX_TITLE = 200; // matches the reflections_title_length DB check
+export const reflectionLanguage = z.enum(["en", "ar"]);
 
 export const createReflectionSchema = z.object({
   surah_number: z.coerce.number().int().min(1).max(114),
@@ -44,6 +45,7 @@ export const createReflectionSchema = z.object({
   title: z.string().trim().max(MAX_TITLE, `Title must be at most ${MAX_TITLE} characters`).optional(),
   body: z.string().trim().min(1, "Reflection body is required").max(MAX_BODY),
   tags: z.array(z.string().trim().min(1).max(50)).max(20).optional(),
+  language: reflectionLanguage.optional(),
 });
 
 export const updateReflectionSchema = z
@@ -52,9 +54,10 @@ export const updateReflectionSchema = z
     title: z.string().trim().max(MAX_TITLE).nullable().optional(),
     body: z.string().trim().min(1).max(MAX_BODY).optional(),
     tags: z.array(z.string().trim().min(1).max(50)).max(20).optional(),
+    language: reflectionLanguage.optional(),
   })
-  .refine((v) => v.title !== undefined || v.body !== undefined || v.tags !== undefined, {
-    message: "Provide title, body and/or tags to update",
+  .refine((v) => v.title !== undefined || v.body !== undefined || v.tags !== undefined || v.language !== undefined, {
+    message: "Provide title, body, tags and/or language to update",
   });
 
 // ---------- Bookmarks -------------------------------------------------------

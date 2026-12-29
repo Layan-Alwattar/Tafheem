@@ -14,6 +14,12 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_settings: {
+        Row: { collection_mode: boolean; id: boolean; updated_at: string }
+        Insert: { collection_mode?: boolean; id?: boolean; updated_at?: string }
+        Update: { collection_mode?: boolean; id?: boolean; updated_at?: string }
+        Relationships: []
+      }
       bookmarks: {
         Row: {
           ayah_number: number
@@ -317,6 +323,7 @@ export type Database = {
           created_at: string
           id: string
           is_published: boolean
+          language: string
           privacy: Database["public"]["Enums"]["privacy_level"]
           published_body: string | null
           surah_number: number
@@ -331,6 +338,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_published?: boolean
+          language?: string
           privacy?: Database["public"]["Enums"]["privacy_level"]
           published_body?: string | null
           surah_number: number
@@ -345,6 +353,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_published?: boolean
+          language?: string
           privacy?: Database["public"]["Enums"]["privacy_level"]
           published_body?: string | null
           surah_number?: number
@@ -444,6 +453,7 @@ export type Database = {
     Functions: {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_mod_or_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      public_reflections_open: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       gender: "male" | "female"

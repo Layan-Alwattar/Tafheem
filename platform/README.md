@@ -29,7 +29,7 @@ lib/guards/**         requireAuth, requireRole, runAudit, rateLimit
 lib/validation/       Zod schemas
 lib/supabase/         server (service-role + SSR + bearer) and browser clients
 lib/errors.ts         ApiError + handleError (never leaks raw DB errors)
-db/migrations/        0001_schema, 0002_rls, 0003_triggers
+db/migrations/        0001…0009 (run in order)
 db/seed-quran.ts      one-off verse seeder
 public/test/          no-design HTML test pages
 ```
@@ -104,6 +104,10 @@ or `admin` in Supabase, then use `mod.html`.
 **Saved reflections** (published only) `POST|DELETE /reflections/:id/bookmark · GET /reflections/saved` — also returned as `saved_reflections` in `GET /dashboard`
 
 Reflections have an optional `title` (max 200 chars), locked once published like the body.
+
+Reflections have a `language` (`"en"` | `"ar"`, default `"en"`), set on create/update while private. Filter the feed with `GET /reflections/public?lang=en|ar` (omit for all).
+
+**Settings** `GET /settings` (no login) → `{ collection_mode }`. While `collection_mode` is true (launch collection phase), published reflections are visible only to their author and mods. Toggle it in Supabase → Table Editor → `app_settings`.
 
 **Profile** `GET|PATCH /profile/me · GET /dashboard · POST /onboarding/survey`
 

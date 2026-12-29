@@ -54,7 +54,7 @@ export async function listBookmarks(db: DB, userId: string): Promise<Bookmark[]>
 // Only published reflections can be saved; RLS enforces it on insert.
 
 const SAVED_COLS =
-  "id, created_at, reflection:reflections!inner(id, user_id, surah_number, ayah_number, title, published_body, tags, created_at, profiles!inner(display_name))";
+  "id, created_at, reflection:reflections!inner(id, user_id, surah_number, ayah_number, title, language, published_body, tags, created_at, profiles!inner(display_name))";
 
 export async function saveReflection(
   db: DB,
@@ -115,6 +115,7 @@ export async function listSavedReflections(
       surah_number: row.reflection.surah_number,
       ayah_number: row.reflection.ayah_number,
       title: row.reflection.title ?? null,
+      language: row.reflection.language ?? "en",
       published_body: row.reflection.published_body ?? "",
       tags: row.reflection.tags ?? null,
       created_at: row.reflection.created_at,
