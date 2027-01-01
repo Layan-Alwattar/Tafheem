@@ -34,6 +34,8 @@ export interface Profile {
   created_at: string;
 }
 
+export type ReflectionLanguage = "en" | "ar";
+
 export interface Reflection {
   id: string;
   user_id: string;
@@ -41,6 +43,7 @@ export interface Reflection {
   ayah_number: number;
   title: string | null;
   body: string;
+  language: ReflectionLanguage;
   privacy: Privacy;
   is_published: boolean;
   published_body: string | null;
@@ -56,6 +59,7 @@ export interface PublicReflection {
   surah_number: number;
   ayah_number: number;
   title: string | null;
+  language: ReflectionLanguage;
   published_body: string;
   tags: string[] | null;
   created_at: string;

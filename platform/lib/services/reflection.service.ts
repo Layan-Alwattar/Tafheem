@@ -13,7 +13,7 @@ import { sanitizeReflectionHtml, htmlToText } from "@/lib/sanitize";
 type DB = SupabaseClient<Database>;
 
 const REFLECTION_COLS =
-  "id, user_id, surah_number, ayah_number, title, body, privacy, is_published, published_body, tags, created_at, updated_at";
+  "id, user_id, surah_number, ayah_number, title, language, body, privacy, is_published, published_body, tags, created_at, updated_at";
 
 const NEW_WINDOW_MS = 48 * 60 * 60 * 1000;
 
@@ -32,6 +32,7 @@ export async function createReflection(
       surah_number: input.surah_number,
       ayah_number: input.ayah_number,
       title: input.title || null,
+      language: input.language ?? "en",
       body,
       tags: input.tags ?? null,
       privacy: "private",
@@ -111,6 +112,7 @@ export async function updateReflection(
   }
   if (input.title !== undefined) patch.title = input.title || null;
   if (input.tags !== undefined) patch.tags = input.tags;
+  if (input.language !== undefined) patch.language = input.language;
 
   const { data, error } = await db
     .from("reflections")
@@ -176,6 +178,8 @@ export async function publishReflection(
 
 export interface PublicFilters {
   tag?: string;
+  /** "en" | "ar"; omit for all languages. */
+  language?: "en" | "ar";
   surah?: number;
   ayah?: number;
 }
@@ -183,6 +187,9 @@ export interface PublicFilters {
 /**
  * Community feed: published reflections in random order, each tagged with
  * `is_new` (< 48h). Joins profiles for display_name.
+ *
+ * While collection mode is on, RLS hides other people's reflections, so
+ * this returns only the caller's own published ones (mods see all).
  */
 export async function listPublic(
   db: DB,
@@ -191,13 +198,14 @@ export async function listPublic(
   let q = db
     .from("reflections")
     .select(
-      "id, user_id, surah_number, ayah_number, title, published_body, tags, created_at, profiles!inner(display_name)"
+      "id, user_id, surah_number, ayah_number, title, language, published_body, tags, created_at, profiles!inner(display_name)"
     )
     .eq("is_published", true);
 
   if (filters.surah) q = q.eq("surah_number", filters.surah);
   if (filters.ayah) q = q.eq("ayah_number", filters.ayah);
   if (filters.tag) q = q.contains("tags", [filters.tag]);
+  if (filters.language) q = q.eq("language", filters.language);
 
   const { data, error } = await q;
   if (error) throw Errors.internal("Failed to load public reflections");
@@ -210,6 +218,7 @@ export async function listPublic(
     surah_number: r.surah_number,
     ayah_number: r.ayah_number,
     title: r.title ?? null,
+    language: r.language ?? "en",
     published_body: r.published_body ?? "",
     tags: r.tags ?? null,
     created_at: r.created_at,
