@@ -1,0 +1,131 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block");
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #703346;
+  --color-primary-deep: #551d35;
+  --color-gold: #dbbc47;
+  --color-antique-gold: #7b6210;
+  --color-gold-light: rgba(219, 188, 71, 0.15);
+  --color-cream-bg: #f7f4e7;
+  --color-card-bg: #fefcf7;
+  --color-charcoal: #1c1c14;
+  --color-charcoal-muted: #514347;
+  --color-charcoal-subtle: #847377;
+  --color-border-gold: rgba(219, 188, 71, 0.45);
+  --font-headline: "Playfair Display", serif;
+  --font-serif-body: "Source Serif 4", Georgia, serif;
+  --font-arabic: "Amiri", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f7f4e7;
+  color: #1c1c14;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+}
+.word-token {
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+.word-token:active {
+  transform: scale(0.96);
+}
+.word-token.selected {
+  background: rgba(219, 188, 71, 0.28);
+  color: #703346;
+  font-weight: 700;
+  border-radius: 6px;
+}
+.no-scrollbar,
+.no-scrollbar * {
+  scrollbar-width: none;
+}
+/* p {
+  font-size: 14px;
+} */
+/* Intro page */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+}
+.preloader {
+  background: radial-gradient(
+      circle at 50% 42%,
+      rgba(219, 188, 71, 0.14) 0%,
+      rgba(112, 51, 70, 0.96) 52%,
+      #551d35 100%
+    )
+    #703346;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.65s;
+}
+.preloader.is-done {
+  opacity: 0;
+  transform: translateY(-8px) scale(1.01);
+  visibility: hidden;
+  pointer-events: none;
+}
+@keyframes expandRule {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes progressSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.preloader-rule {
+  animation: expandRule 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.preloader-fade-1 {
+  animation: fadeRise 0.7s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.preloader-fade-2 {
+  animation: fadeRise 0.7s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.preloader-progress-fill {
+  transform-origin: left;
+  animation: progressSweep 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preloader-rule,
+  .preloader-fade-1,
+  .preloader-fade-2,
+  .preloader-progress-fill {
+    animation: none;
+  }
+}
