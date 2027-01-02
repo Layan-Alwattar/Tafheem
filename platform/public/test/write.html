@@ -6,7 +6,9 @@
 <h1>Write Reflection</h1>
 <p>Surah: <input id="surah" type="number" value="1" min="1" max="114"></p>
 <p>Ayah: <input id="ayah" type="number" value="1" min="1"></p>
-<p>Tags (comma separated): <input id="tags"></p>
+<p>Title: <input id="title" maxlength="200"></p>
+<p>Tags (comma separated, max 5): <input id="tags"></p>
+<p>Language: <select id="lang"><option value="en">English</option><option value="ar">العربية</option></select></p>
 
 <p>Body:</p>
 <div class="toolbar">
@@ -75,6 +77,8 @@ document.getElementById("save").addEventListener("click", async () => {
       ayah_number: Number(ayah.value),
       body: editor.innerHTML, // sanitized server-side before storing
       tags: tags_value(),
+      title: document.getElementById("title").value || undefined,
+      language: document.getElementById("lang").value,
     }),
   });
   if (r.ok && r.body.data) {

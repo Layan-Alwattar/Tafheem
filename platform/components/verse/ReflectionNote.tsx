@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { api } from "@/lib/client/api";
-import type { Reflection } from "@/lib/types";
+import type { Reflection, ReflectionLanguage } from "@/lib/types";
 
 export interface ReflectionNoteData {
   initialQuote?: string;
@@ -52,6 +52,11 @@ function fromHtml(html: string): { quote: string; content: string } {
   return { quote, content };
 }
 
+// Guess the reflection's language from its text; the writer can change it.
+function guessLanguage(text: string): ReflectionLanguage {
+  return /[\u0600-\u06FF]/.test(text) ? "ar" : "en";
+}
+
 function savedLabel(iso: string): string {
   return `Saved ${new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}`;
 }
@@ -68,6 +73,8 @@ export const ReflectionNote: React.FC<ReflectionNoteProps> = ({
   const [lastEdited, setLastEdited] = useState(note?.lastEdited ?? "");
   const [reflectionId, setReflectionId] = useState<string | null>(null);
   const [isPublished, setIsPublished] = useState(false);
+  const [language, setLanguage] = useState<ReflectionLanguage>("en");
+  const [languageTouched, setLanguageTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -88,10 +95,16 @@ export const ReflectionNote: React.FC<ReflectionNoteProps> = ({
         setContent(parsed.content);
         setReflectionId(existing.id);
         setIsPublished(existing.is_published);
+        setLanguage(existing.language);
+        setLanguageTouched(true);
         setLastEdited(existing.is_published ? "Shared" : savedLabel(existing.updated_at));
       })
       .catch((err: Error) => setError(err.message));
   }, [connected, surahNumber, ayahNumber]);
+
+  useEffect(() => {
+    if (!languageTouched) setLanguage(guessLanguage(quote + " " + content));
+  }, [quote, content, languageTouched]);
 
   async function save() {
     if (!content.trim()) {
@@ -103,10 +116,10 @@ export const ReflectionNote: React.FC<ReflectionNoteProps> = ({
     try {
       const body = toHtml(quote, content);
       const saved = reflectionId
-        ? await api<Reflection>(`/reflections/${reflectionId}`, { method: "PATCH", body: { body } })
+        ? await api<Reflection>(`/reflections/${reflectionId}`, { method: "PATCH", body: { body, language } })
         : await api<Reflection>("/reflections", {
             method: "POST",
-            body: { surah_number: surahNumber, ayah_number: ayahNumber, body },
+            body: { surah_number: surahNumber, ayah_number: ayahNumber, body, language },
           });
       setReflectionId(saved.id);
       setLastEdited(savedLabel(saved.updated_at));
@@ -126,6 +139,8 @@ export const ReflectionNote: React.FC<ReflectionNoteProps> = ({
     setBusy(true);
     setError("");
     try {
+      // Store the chosen language first, so the community filter shows it in the right place.
+      await api<Reflection>(`/reflections/${reflectionId}`, { method: "PATCH", body: { language } });
       await api<Reflection>(`/reflections/${reflectionId}/publish`, { method: "POST" });
       setIsPublished(true);
       setLastEdited("Shared");
@@ -228,6 +243,22 @@ export const ReflectionNote: React.FC<ReflectionNoteProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
+          {connected && !isPublished && (
+            <select
+              value={language}
+              onChange={(e) => {
+                setLanguage(e.target.value as ReflectionLanguage);
+                setLanguageTouched(true);
+              }}
+              disabled={busy}
+              aria-label="Reflection language"
+              title="Language of this reflection (used by the community filter)"
+              className="px-2 py-1.5 text-xs font-sans rounded border border-outline-variant/50 bg-surface-container-lowest text-on-surface-variant focus:outline-none focus:border-gold"
+            >
+              <option value="en">English</option>
+              <option value="ar">العربية</option>
+            </select>
+          )}
           <button className="px-3 py-1.5 text-xs font-sans font-medium rounded text-on-surface-variant hover:bg-surface-container transition-colors">
             {isPublished ? "Shared with the community" : "Kept in private notes"}
           </button>

@@ -8,6 +8,7 @@
   Filter surah: <input id="surah" type="number" min="1" max="114">
   ayah: <input id="ayah" type="number" min="1">
   tag: <input id="tag">
+  language: <select id="lang"><option value="">All</option><option value="en">English</option><option value="ar">Arabic</option></select>
   <button id="load">Load</button>
 </p>
 <div id="list"></div>
@@ -21,6 +22,7 @@ async function load() {
   if (surah.value) params.set("surah", surah.value);
   if (ayah.value) params.set("ayah", ayah.value);
   if (tag.value) params.set("tag", tag.value);
+  if (lang.value) params.set("lang", lang.value);
   const r = await api("/api/reflections/public?" + params.toString());
   const list = document.getElementById("list");
   list.innerHTML = "";
@@ -30,10 +32,11 @@ async function load() {
     // published_body is sanitized server-side (safe as HTML); display_name and
     // tags are user-controlled and NOT sanitized, so they must be escaped.
     div.innerHTML =
+      (ref.title ? "<h3>" + esc(ref.title) + "</h3>" : "") +
       "<p><b>" + ref.surah_number + ":" + ref.ayah_number + "</b> by " +
       esc(ref.display_name) + (ref.is_new ? " <em>[new]</em>" : "") + "</p>" +
       '<div class="reflection-body">' + (ref.published_body || "") + "</div>" +
-      "<p><small>tags: " + esc(JSON.stringify(ref.tags)) + "</small></p>";
+      "<p><small>tags: " + esc(JSON.stringify(ref.tags)) + " · language: " + esc(ref.language) + "</small></p>";
     const rep = document.createElement("button");
     rep.textContent = "Report";
     rep.addEventListener("click", () => report(ref));
