@@ -1,19 +1,26 @@
 "use client";
+import type { ReactNode } from "react";
 import { inter } from "@/app/fonts";
 
 interface FormErrorProps {
   message?: string;
+  /** Optional link/button shown after the message (e.g. "Sign in instead"). */
+  action?: ReactNode;
 }
 
 export default function FormError({
   message = "Please correct the errors below before continuing.",
+  action,
 }: FormErrorProps) {
   return (
     <div
       className={`${inter.className} flex items-center justify-between w-full border-[2px] border-[#b94a48] bg-[#b94a48]/5 
       px-2.5 py-1.5 text-[12px] text-[#b94a48] tracking-[0.2px] font-normal mb-6 mt-2`}
     >
-      <span>{message}</span>
+      <span>
+        {message}
+        {action && <> {action}</>}
+      </span>
 
       {/* Exclamation point inside a circle */}
       <svg

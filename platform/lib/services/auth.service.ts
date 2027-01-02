@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { createServiceClient } from "@/lib/supabase/server";
-import { mapAuthError, Errors } from "@/lib/errors";
+import { mapAuthError, Errors, ApiError } from "@/lib/errors";
 import { subscribeToKit } from "@/lib/services/kit.service";
 import type {
   registerSchema,
@@ -25,7 +25,7 @@ function signInUrl(): string {
  */
 export async function registerUser(input: z.infer<typeof registerSchema>) {
   const admin = createServiceClient();
-  const { error } = await admin.auth.signUp({
+  const { data, error } = await admin.auth.signUp({
     email: input.email,
     password: input.password,
     options: {
@@ -39,6 +39,12 @@ export async function registerUser(input: z.infer<typeof registerSchema>) {
     },
   });
   if (error) throw mapAuthError(error);
+
+  // An already-verified email gets a fake "success" from Supabase (no email is
+  // sent) with an empty identities list. Tell the user to sign in instead.
+  if (data.user && (data.user.identities?.length ?? 0) === 0) {
+    throw new ApiError(409, "An account with this email already exists", "email_taken");
+  }
 
   // Best-effort: tag the new subscriber in Kit by language. Never blocks or
   // fails registration — mirrors the landing page's ConvertKit flow.

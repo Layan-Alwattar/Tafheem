@@ -8,7 +8,7 @@ import GenderInput from "./GenderInput";
 import CountryInput from "./CountryInput";
 import BioInput from "./BioInput";
 import FormError from "./FormError";
-import { api } from "@/lib/client/api";
+import { api, ApiError } from "@/lib/client/api";
 
 export default function SignUpForm() {
   const [validName, setValidName] = useState(false);
@@ -17,12 +17,14 @@ export default function SignUpForm() {
   const [validGender, setValidGender] = useState(false);
   const [validCountry, setValidCountry] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [emailTaken, setEmailTaken] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [registeredEmail, setRegisteredEmail] = useState<string | null>(null);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setSubmitError(null); // Reset error state on new submission attempt
+    setEmailTaken(false);
 
     if (!validName) {
       setSubmitError("Please enter a valid display name.");
@@ -68,7 +70,12 @@ export default function SignUpForm() {
       await api("/auth/register", { method: "POST", body: payload });
       setRegisteredEmail(payload.email);
     } catch (err) {
-      setSubmitError((err as Error).message);
+      if (err instanceof ApiError && err.code === "email_taken") {
+        setEmailTaken(true);
+        setSubmitError("An account with this email already exists.");
+      } else {
+        setSubmitError((err as Error).message);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -117,7 +124,18 @@ export default function SignUpForm() {
       </div>
 
       {/* Renders right below the line with a contextual reason */}
-      {submitError && <FormError message={submitError} />}
+      {submitError && (
+        <FormError
+          message={submitError}
+          action={
+            emailTaken ? (
+              <a href="/signin" className="font-semibold underline">
+                Sign in instead
+              </a>
+            ) : undefined
+          }
+        />
+      )}
 
       <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
         <NameInput setValidName={setValidName} />
